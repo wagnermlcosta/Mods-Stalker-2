@@ -2,7 +2,8 @@
 # Regras:
 # - Para cada node (struct.begin ... struct.end) de NÍVEL SUPERIOR:
 # - Remover todos os parâmetros existentes
-# - Manter apenas BaseSpawnChance = 0.5, 1.0, 0.25, 0.0
+# - Manter BaseSpawnChance = 0.5, 1.0, 0.25, 0.0 (o usuário escolhe no momento que for usar)
+# - Manter AddSpawnChance = 0.0
 # - Se não existir, inserir
 # - Garantir que struct.begin contenha a chave {bpatch}
 # - Remover todo conteúdo fora dos nodes (structs de nível superior)
@@ -14,6 +15,7 @@ INPUT_FILE = "CorpseClueStashPrototypes.cfg"
 OUTPUT_FILE = "CorpseClueStashPrototypes1.cfg"
 
 MARKER_KEY = "BaseSpawnChance = 0.5"
+MARKER_KEY_2 = "AddSpawnChance = 0.0"
 
 with open(INPUT_FILE, "r", encoding="utf-8") as f:
     lines = f.readlines()
@@ -52,6 +54,7 @@ for line in lines:
         if nesting_level == 0:  # Fim de struct de nível superior
             marker_indent = param_indent or f"{top_level_indent}\t"
             output.append(f"{marker_indent}{MARKER_KEY}\n")
+            output.append(f"{marker_indent}{MARKER_KEY_2}\n")
             output.append(f"{struct_end_indent}struct.end\n")
             inside_top_level_struct = False
             continue
