@@ -1,5 +1,5 @@
-INPUT_FILE = "ItemPrototypes.cfg"
-OUTPUT_FILE = "ItemPrototypes1.cfg"
+INPUT_FILE = "WeaponGeneralSetupPrototypes.cfg"
+OUTPUT_FILE = "WeaponGeneralSetupPrototypes1.cfg"
 
 # Modos disponíveis:
 # "attach"             -> CanHoldBreath = false + Scope + AimingEffects
@@ -8,12 +8,12 @@ OUTPUT_FILE = "ItemPrototypes1.cfg"
 # "attach_breath_true" -> CanHoldBreath = true + Scope + AimingEffects
 # "attach_scope_only"  -> Scope + AimingEffects, sem CanHoldBreath
 
-MODE = "attach_true"
+MODE = "weapon"
 
 def build_template(indent, name):
     if MODE == "attach":
         return [
-            f"{indent}{name} struct.begin {{bpatch}}\n",
+            f"{indent}{name}struct.begin {{bpatch}}\n",
             f"{indent}   CanHoldBreath = false\n",
             f"{indent}   Scope : struct.begin {{bpatch}}\n",
             f"{indent}      AimingEffects : struct.begin {{bpatch}}\n",
@@ -29,7 +29,7 @@ def build_template(indent, name):
 
     elif MODE == "weapon":
         return [
-            f"{indent}{name} struct.begin {{bpatch}}\n",
+            f"{indent}{name}struct.begin {{bpatch}}\n",
             f"{indent}   AimingEffects : struct.begin {{bpatch}}\n",
             f"{indent}      PlayerOnlyEffects : struct.begin {{bpatch}}\n",
             f"{indent}         [*] = LessSwayX\n",
@@ -42,14 +42,14 @@ def build_template(indent, name):
 
     elif MODE == "attach_true":
         return [
-            f"{indent}{name} struct.begin {{bpatch}}\n",
+            f"{indent}{name}struct.begin {{bpatch}}\n",
             f"{indent}   CanHoldBreath = true\n",
             f"{indent}struct.end\n",
         ]
 
     elif MODE == "attach_breath_true":
         return [
-            f"{indent}{name} struct.begin {{bpatch}}\n",
+            f"{indent}{name}struct.begin {{bpatch}}\n",
             f"{indent}   CanHoldBreath = true\n",
             f"{indent}   Scope : struct.begin {{bpatch}}\n",
             f"{indent}      AimingEffects : struct.begin {{bpatch}}\n",
@@ -65,7 +65,7 @@ def build_template(indent, name):
 
     elif MODE == "attach_scope_only":
         return [
-            f"{indent}{name} struct.begin {{bpatch}}\n",
+            f"{indent}{name}struct.begin {{bpatch}}\n",
             f"{indent}   Scope : struct.begin {{bpatch}}\n",
             f"{indent}      AimingEffects : struct.begin {{bpatch}}\n",
             f"{indent}         PlayerOnlyEffects : struct.begin {{bpatch}}\n",
